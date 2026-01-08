@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Puki | 1 Year</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body, html { height:100%; font-family:'Playfair Display', serif; overflow:hidden; }
+
+/* Background */
+body {
+    background: url('bg.png') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Letter */
+.paper {
+    background: #f4ecd8;
+    width: 90%; max-width: 500px;
+    padding: 35px 40px;
+    border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.2), inset 0 0 80px rgba(0,0,0,0.1);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: #5d4037;
+    line-height:1.7;
+}
+
+/* Letter lines */
+.line { opacity: 0; margin-bottom: 18px; font-size:1.15rem; transition: opacity 1s ease; }
+.sig { font-family:'Dancing Script', cursive; font-size:2rem; text-align:right; margin-top:25px; }
+
+/* Music button container */
+#music-container {
+    position: fixed;
+    bottom: 40px; right: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 50;
+}
+
+/* Music button */
+#music-btn {
+    width: 60px; height: 60px;
+    background: #ff4b5c;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: transform 0.3s;
+}
+#music-btn:hover { transform: scale(1.1); }
+
+/* Play icon inside button */
+#music-btn::before {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border-left: 16px solid #fff;
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+}
+
+/* Bubble label beside button */
+.bubble {
+    background:#ffdfd3;
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:0.85rem;
+    color:#5d4037;
+    box-shadow:0 2px 6px rgba(0,0,0,0.2);
+    animation: pulse 2s infinite;
+    white-space: nowrap;
+}
+
+@keyframes pulse {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+}
+
+/* Floating hearts */
+.heart { position:absolute; width:20px; height:20px; background:#ff4b5c; transform:rotate(45deg); border-radius:3px; animation: floatUp 6s linear infinite; opacity:0.8; }
+.heart:before, .heart:after { content:""; position:absolute; width:20px; height:20px; background:#ff4b5c; border-radius:50%; }
+.heart:before { top:-10px; left:0; }
+.heart:after { left:10px; top:0; }
+@keyframes floatUp { 0% { transform:translateY(0) rotate(45deg); opacity:0; } 10%{opacity:0.8;} 100%{ transform:translateY(-700px) rotate(45deg); opacity:0; } }
+
+/* Mobile adjustments */
+@media screen and (max-width:500px){
+    .paper{padding:25px 20px;font-size:1rem;}
+    .sig{font-size:1.8rem;}
+    #music-btn{width:50px;height:50px;}
+    .bubble{font-size:0.75rem; padding:5px 10px;}
+    #music-container{gap:6px; bottom:20px; right:20px;}
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="paper" id="letter">
+    <div class="line" id="l1">My dearest Puki,</div>
+    <div class="line" id="l2">Every single moment with you feels like the warmest sunbeam on a chilly morning, comforting and unforgettable.</div>
+    <div class="line" id="l3">Your laughter, your voice, your gentle words… they color my world brighter than I ever imagined.</div>
+    <div class="line" id="l4">Even when we're apart, I feel your presence in every thought, every dream, and every heartbeat.</div>
+    <div class="line" id="l5">I can't imagine a day without you, and I want to fill the next thousand days with smiles, hugs, and memories only we will ever share.</div>
+    <div class="line" id="l6">This letter is just a small piece of my endless love for you, sent with all my heart and soul.</div>
+    <div class="line sig" id="l7">— Yours, forever.</div>
+</div>
+
+<!-- Music button + bubble label -->
+<div id="music-container">
+    <div id="music-btn" onclick="toggleMusic()"></div>
+    <div class="bubble">Play this baby ❤️</div>
+</div>
+
+<audio id="audio" src="song.mp3"></audio>
+
+<script>
+// Floating hearts
+function createHeart(){
+    const heart=document.createElement('div');
+    heart.className='heart';
+    heart.style.left=Math.random()*window.innerWidth+'px';
+    const size=10+Math.random()*20;
+    heart.style.width=heart.style.height=size+'px';
+    document.getElementById('hearts-container').appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Show letter lines
+function showLines(){
+    const ids=['l1','l2','l3','l4','l5','l6','l7'];
+    ids.forEach((id,i)=>{
+        setTimeout(()=>document.getElementById(id).style.opacity='1', i*1500);
+    });
+}
+window.onload=showLines;
+
+// Music toggle
+function toggleMusic(){
+    const audio=document.getElementById('audio');
+    const bubble=document.querySelector('.bubble');
+    const btn=document.getElementById('music-btn');
+    if(audio.paused){
+        audio.play();
+        bubble.style.animation='none';
+        btn.style.background='#ff6b81';
+    }else{
+        audio.pause();
+        bubble.style.animation='pulse 2s infinite';
+        btn.style.background='#ff4b5c';
+    }
+}
+</script>
+
+</body>
+</html>
